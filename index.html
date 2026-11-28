@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+  Landing page ITED
+  © 2026 David Morato. Todos os direitos reservados.
+  Código-fonte, estrutura, design e animações protegidos por direitos de autor.
+  Cópia, reprodução ou reutilização total ou parcial sem autorização escrita do autor é proibida.
+  Identificador de autoria: DM-ITED-20261128-K7Q2X
+-->
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
@@ -7,6 +14,9 @@
 <title>ITED sem dores de cabeça | Fibra, cobre e coaxial com certificação</title>
 <meta name="description" content="Infraestruturas ITED para obras, moradias e apartamentos. Fibra ótica, par de cobre e coaxial, instaladas, testadas e documentadas. Peça orçamento.">
 <meta name="theme-color" content="#070B14">
+<meta name="author" content="David Morato">
+<meta name="copyright" content="© 2026 David Morato. Todos os direitos reservados.">
+<meta name="generator" content="DM-ITED-20261128-K7Q2X">
 
 <!-- Tipografia (Google Fonts). PERSONALIZAR: troque as famílias aqui e nas variáveis --font-* -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +25,9 @@
 
 <style>
 /* ===== PERSONALIZAR: CORES E FONTES ===== */
+/* © 2026 David Morato | DM-ITED-20261128-K7Q2X */
 :root{
+  --dm-id:"DM-ITED-20261128-K7Q2X";
   --bg:#070B14;          /* fundo principal */
   --panel:#0D1525;       /* fundo de blocos */
   --line:#1A2943;        /* linhas e bordas */
@@ -379,6 +391,10 @@ address a:hover{color:var(--neon)}
 /* ===== PERSONALIZAR: LINK DO BOTÃO (único ponto de edição) =====
    WhatsApp: https://wa.me/351XXXXXXXXX?text=Mensagem%20inicial
    (351 + número, sem espaços nem +). Pode usar também Calendly ou outro link. */
+/* © 2026 David Morato | DM-ITED-20261128-K7Q2X */
+console.info("%cLanding page desenvolvida por David Morato © 2026", "color:#4FD8FF;font-weight:600");
+document.body.dataset.dm = "DM-ITED-20261128-K7Q2X";
+
 const CTA_LINK = "https://wa.me/351900000000?text=Ol%C3%A1%21%20Quero%20pedir%20um%20or%C3%A7amento%20ITED.";
 
 document.querySelectorAll("[data-cta]").forEach(a => {
