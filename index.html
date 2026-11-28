@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PERSONALIZAR: título e descrição (aparecem no Google) -->
+<title>ITED sem dores de cabeça | Fibra, cobre e coaxial com certificação</title>
+<meta name="description" content="Infraestruturas ITED para obras, moradias e apartamentos. Fibra ótica, par de cobre e coaxial, instaladas, testadas e documentadas. Peça orçamento.">
+<meta name="theme-color" content="#070B14">
+
+<!-- Tipografia (Google Fonts). PERSONALIZAR: troque as famílias aqui e nas variáveis --font-* -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== PERSONALIZAR: CORES E FONTES ===== */
+:root{
+  --bg:#070B14;          /* fundo principal */
+  --panel:#0D1525;       /* fundo de blocos */
+  --line:#1A2943;        /* linhas e bordas */
+  --text:#E8F0FF;        /* texto principal */
+  --muted:#93A6C6;       /* texto secundário */
+  --neon:#4FD8FF;        /* azul claro néon: destaque e CTAs */
+  --neon-glow:rgba(79,216,255,.38);
+  --on-neon:#031219;     /* texto sobre botão néon */
+  --font-head:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,sans-serif;
+  --max:1080px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--font-body);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+section{padding:clamp(4rem,9vw,7rem) 0}
+h1,h2,h3{font-family:var(--font-head);line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,6.4vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4.2vw,2.8rem);font-weight:800;max-width:20ch}
+h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem);max-width:56ch}
+.sec-intro{margin-bottom:3rem}
+.sec-intro .lead{margin-top:1rem}
+
+/* Botão CTA (todos os botões usam .btn) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--neon);color:var(--on-neon);font:600 1.05rem var(--font-body);text-decoration:none;padding:1rem 1.8rem;border-radius:12px;box-shadow:0 0 0 0 var(--neon-glow),0 10px 34px -10px var(--neon-glow);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(79,216,255,.14),0 14px 40px -8px var(--neon-glow)}
+.btn.sm{padding:.65rem 1.1rem;font-size:.95rem}
+.sub-cta{display:block;color:var(--muted);font-size:.9rem;margin-top:.9rem}
+
+/* Cabeçalho */
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 1.3rem var(--font-head);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--neon);font-weight:800}
+
+/* Hero */
+.hero{padding-top:clamp(3rem,7vw,5.5rem);overflow:hidden;background:radial-gradient(900px 420px at 80% 0%,rgba(79,216,255,.10),transparent 70%)}
+.hero h1{max-width:15ch;margin-bottom:1.4rem}
+.hero .lead{margin-bottom:2.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;list-style:none;padding:0}
+.chips li{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:.35rem .9rem;font-size:.92rem;color:var(--muted)}
+
+/* Elemento de destaque: três cabos com pulso de luz */
+.cables{margin-top:3.5rem;width:100%}
+.cables path{fill:none;stroke-width:2;stroke-linecap:round}
+.cables .base{stroke:var(--line)}
+.cables .pulse{stroke:var(--neon);stroke-dasharray:60 540;animation:flow 3.2s linear infinite;filter:drop-shadow(0 0 6px var(--neon))}
+.cables .pulse:nth-of-type(2){animation-delay:-1s}
+.cables .pulse:nth-of-type(3){animation-delay:-2s}
+.cables text{fill:var(--muted);font:500 13px var(--font-body)}
+@keyframes flow{to{stroke-dashoffset:-600}}
+
+/* Dor */
+.pains{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.pain{border-left:3px solid var(--neon);padding:.4rem 0 .4rem 1.2rem}
+.pain p{color:var(--muted);margin-top:.4rem}
+.bridge{margin-top:3rem;font:600 clamp(1.3rem,3vw,1.8rem) var(--font-head);max-width:30ch}
+
+/* Benefícios */
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.benefits{display:grid;gap:2.2rem 2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.benefit svg{width:44px;height:44px;stroke:var(--neon);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1rem}
+.benefit p{color:var(--muted);margin-top:.4rem}
+
+/* Passos */
+.steps{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:16px;padding:1.6rem;background:var(--panel)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--neon);color:var(--on-neon);font:800 1.1rem var(--font-head);margin-bottom:1rem}
+.steps p{color:var(--muted);margin-top:.4rem}
+
+/* Prova social */
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:2.5rem}
+.stat strong{display:block;font:800 clamp(2.2rem,5vw,3rem) var(--font-head);color:var(--neon)}
+.stat span{color:var(--muted)}
+.quotes{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:3rem}
+blockquote{border:1px solid var(--line);border-radius:16px;padding:1.6rem;background:var(--panel)}
+blockquote footer{all:unset;display:block;margin-top:1rem;color:var(--muted);font-size:.92rem}
+.center{text-align:center}
+
+/* Garantia */
+.guarantee{display:grid;gap:2rem;grid-template-columns:1fr;align-items:center;border:1px solid var(--neon);border-radius:20px;padding:clamp(1.6rem,4vw,3rem);box-shadow:0 0 48px -18px var(--neon-glow)}
+.guarantee ul{list-style:none;padding:0;display:grid;gap:.8rem}
+.guarantee li{padding-left:1.8rem;position:relative}
+.guarantee li::before{content:"";position:absolute;left:0;top:.5em;width:.9rem;height:.5rem;border-left:2.5px solid var(--neon);border-bottom:2.5px solid var(--neon);transform:rotate(-45deg)}
+@media(min-width:800px){.guarantee{grid-template-columns:1fr 1fr}}
+
+/* FAQ */
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+summary{cursor:pointer;font:600 1.15rem var(--font-head);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--neon);font-size:1.5rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:.8rem}
+
+/* CTA final */
+.final{text-align:center;background:radial-gradient(700px 340px at 50% 100%,rgba(79,216,255,.14),transparent 70%)}
+.final h2{margin-inline:auto;max-width:18ch}
+.final .lead{margin:1rem auto 2rem}
+.urgency{display:inline-block;border:1px solid var(--neon);color:var(--neon);border-radius:99px;padding:.3rem 1rem;font-size:.95rem;margin-bottom:1.5rem}
+
+footer.site{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;justify-content:space-between;align-items:flex-start}
+.foot p{margin-top:.6rem}
+address{font-style:normal;display:grid;gap:.5rem}
+address a{color:var(--text);text-decoration:none;font-weight:500;font-size:1.1rem}
+address a:hover{color:var(--neon)}
+
+/* Mapa de cobertura nacional */
+.map-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:860px){.map-grid{grid-template-columns:1fr 1fr}}
+.pt-map{width:100%;max-width:400px;margin-inline:auto;overflow:visible}
+.pt-map .land{fill:var(--bg);stroke:var(--neon);stroke-opacity:.35;stroke-width:1.5;stroke-linejoin:round}
+.pt-map .link{stroke:var(--neon);stroke-opacity:.25;stroke-width:1}
+.pt-map .spark{stroke:var(--neon);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 94;filter:drop-shadow(0 0 4px var(--neon));animation:spark 3s linear infinite}
+@keyframes spark{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.node{cursor:pointer;outline:none}
+.node .dot{fill:var(--neon);filter:drop-shadow(0 0 5px var(--neon));transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.node .ring{fill:none;stroke:var(--neon);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:ring 2.8s ease-out infinite}
+.node:focus-visible .dot,.node.on .dot{transform:scale(1.7)}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(4.5);opacity:0}}
+.tip{fill:var(--text);font:600 13px var(--font-body);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;opacity:0;transition:opacity .15s;pointer-events:none}
+.tip.show{opacity:1}
+.isle-box{fill:none;stroke:var(--line);stroke-dasharray:3 3}
+.isle-label{fill:var(--muted);font:500 11px var(--font-body)}
+.isle-dot{fill:var(--neon);opacity:.5}
+.dchips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:1.6rem 0 2rem}
+.dchips button{font:500 .9rem var(--font-body);color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:.3rem .8rem;cursor:pointer}
+.dchips button:hover,.dchips button:focus-visible{color:var(--neon);border-color:var(--neon)}
+@media(prefers-reduced-motion:reduce){.pt-map .spark,.node .ring{animation:none}}
+
+/* Animação de entrada (Intersection Observer) */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .cables .pulse{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <!-- PERSONALIZAR: nome / logótipo da empresa -->
+    <a class="logo" href="#topo">Rede<b>ITED</b></a>
+    <a class="btn sm" data-cta href="#">Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <!-- PERSONALIZAR: titular e subtítulo -->
+    <h1>A sua obra com rede pronta, testada e certificada à primeira.</h1>
+    <p class="lead">Instalamos infraestruturas ITED em fibra ótica, par de cobre e coaxial para empreiteiros, subempreiteiros e proprietários. Sem atrasos na entrega, sem retrabalho, sem surpresas no orçamento.</p>
+    <a class="btn" data-cta href="#">Quero o meu orçamento grátis</a>
+    <span class="sub-cta">Resposta em menos de 24 horas úteis. Sem compromisso.</span>
+    <ul class="chips">
+      <li>Fibra ótica</li><li>Par de cobre</li><li>Coaxial</li><li>Moradias, prédios e obras</li>
+    </ul>
+
+    <!-- Destaque visual: três tecnologias, um pulso de luz em cada cabo -->
+    <svg class="cables" viewBox="0 0 900 190" role="img" aria-label="Três cabos, fibra ótica, par de cobre e coaxial, com sinal a circular">
+      <path class="base" d="M0 40 H300 Q340 40 360 60 T420 80 H900"/>
+      <path class="base" d="M0 95 H900"/>
+      <path class="base" d="M0 150 H300 Q340 150 360 130 T420 110 H900"/>
+      <path class="pulse" d="M0 40 H300 Q340 40 360 60 T420 80 H900"/>
+      <path class="pulse" d="M0 95 H900"/>
+      <path class="pulse" d="M0 150 H300 Q340 150 360 130 T420 110 H900"/>
+      <text x="0" y="28">Fibra ótica</text>
+      <text x="0" y="83">Par de cobre</text>
+      <text x="0" y="138">Coaxial</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 2. DOR / PROBLEMA -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-intro reveal">
+      <h2>Já perdeu dias de obra por causa das telecomunicações?</h2>
+      <p class="lead">Quase sempre é a última coisa a ficar pronta e a primeira a dar problemas. Reconhece alguma destas situações?</p>
+    </div>
+    <div class="pains reveal">
+      <div class="pain"><h3>Prazos que escorregam</h3><p>A entrega da obra espera por uma equipa que não aparece ou que faz mal à primeira.</p></div>
+      <div class="pain"><h3>Ensaios chumbados</h3><p>Cabos mal terminados, medições fora de norma e a obra parada à espera de correção.</p></div>
+      <div class="pain"><h3>Orçamentos que mudam</h3><p>O preço combinado cresce a meio do trabalho, com extras que ninguém explicou.</p></div>
+      <div class="pain"><h3>Ninguém responde</h3><p>Depois da instalação, ninguém atende quando surge uma dúvida ou uma avaria.</p></div>
+    </div>
+    <p class="bridge reveal">Há uma forma mais simples: uma equipa técnica que faz bem, documenta tudo e entrega a tempo.</p>
+  </div>
+</section>
+
+<!-- 3. SOLUÇÃO / BENEFÍCIOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-intro reveal">
+      <h2>Entregue o ITED a quem o faz todos os dias</h2>
+      <p class="lead">Concentre-se no resto da obra. Nós tratamos da rede de ponta a ponta.</p>
+    </div>
+    <div class="benefits">
+      <!-- PERSONALIZAR: textos dos benefícios -->
+      <article class="benefit reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h10l4-10 6 20 4-10h8"/></svg>
+        <h3>Sinal estável nas três tecnologias</h3>
+        <p>Fibra, cobre e coaxial instalados pela mesma equipa. Um só interlocutor para toda a infraestrutura.</p>
+      </article>
+      <article class="benefit reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/></svg>
+        <h3>Obra entregue no prazo</h3>
+        <p>Planeamos a nossa intervenção à volta da sua calendarização, para não ser o elo que atrasa.</p>
+      </article>
+      <article class="benefit reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l14 6v10c0 9-6 16-14 20C16 38 10 31 10 22V12z"/><path d="M18 24l5 5 8-9"/></svg>
+        <h3>Ensaios aprovados e documentados</h3>
+        <p>Medições e relatório final entregues, prontos para a certificação e para o dossier da obra.</p>
+      </article>
+      <article class="benefit reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="4"/><path d="M14 20h20M14 28h12"/></svg>
+        <h3>Preço claro, à medida do projeto</h3>
+        <p>Orçamento detalhado por solução. Sabe o que paga antes de começarmos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COBERTURA NACIONAL — PERSONALIZAR: confirme que atua mesmo em todo o país e nas ilhas -->
+<section class="alt">
+  <div class="wrap map-grid">
+    <div class="reveal">
+      <h2>Onde estiver a obra, a nossa rede chega</h2>
+      <p class="lead" style="margin-top:1rem">Atuamos nos 18 distritos de Portugal continental e nas regiões autónomas dos Açores e da Madeira. Passe o rato (ou toque) num ponto para ver o distrito.</p>
+      <ul class="dchips" id="dchips" aria-label="Zonas de atuação"></ul>
+      <a class="btn" data-cta href="#">Pedir orçamento para a minha zona</a>
+    </div>
+    <svg class="pt-map reveal" viewBox="0 0 340 540" role="img" aria-label="Mapa de Portugal com pontos de rede em todos os distritos, nos Açores e na Madeira">
+      <path class="land" d="M58 33 L108 5 L131 28 L185 32 L235 38 L262 63 L216 110 L204 155 L196 195 L212 225 L146 255 L172 280 L189 332 L181 355 L171 382 L204 405 L162 425 L164 475 L169 503 L150 508 L129 519 L104 512 L72 510 L50 520 L62 475 L56 425 L65 375 L29 378 L8 342 L17 285 L41 260 L56 205 L65 155 L69 105 L58 50 Z"/>
+      <rect class="isle-box" x="195" y="398" width="130" height="60" rx="8"/>
+      <rect class="isle-box" x="195" y="468" width="130" height="50" rx="8"/>
+      <text class="isle-label" x="205" y="414">Açores</text>
+      <text class="isle-label" x="205" y="484">Madeira</text>
+      <circle class="isle-dot" cx="240" cy="442" r="2.5"/><circle class="isle-dot" cx="304" cy="428" r="2"/>
+      <circle class="isle-dot" cx="244" cy="502" r="2"/>
+      <g id="links"></g><g id="nodes"></g>
+      <text class="tip" id="tip" x="0" y="0"></text>
+    </svg>
+  </div>
+</section>
+
+<!-- 4. COMO FUNCIONA -->
+<section>
+  <div class="wrap">
+    <div class="sec-intro reveal">
+      <h2>Do pedido à rede a funcionar em três passos</h2>
+    </div>
+    <ol class="steps reveal">
+      <li><h3>Conte-nos o projeto</h3><p>Clique no botão e envie-nos as plantas ou uma descrição da obra pelo WhatsApp.</p></li>
+      <li><h3>Receba o orçamento</h3><p>Analisamos o projeto e enviamos uma proposta detalhada e sem compromisso.</p></li>
+      <li><h3>Instalamos e entregamos</h3><p>Executamos, testamos e entregamos os relatórios. A rede fica pronta a usar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. PROVA SOCIAL — PERSONALIZAR: substitua números e testemunhos por dados REAIS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-intro reveal">
+      <h2>Quem já trabalhou connosco volta a chamar</h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><strong>+300</strong><span>frações e moradias servidas</span></div>
+      <div class="stat"><strong>+15</strong><span>empreiteiros com quem trabalhamos</span></div>
+      <div class="stat"><strong>100%</strong><span>das obras com relatório de ensaios</span></div>
+    </div>
+    <div class="quotes reveal">
+      <blockquote>
+        <p>“Cumpriram o prazo e os ensaios passaram à primeira. É assim que se trabalha.”</p>
+        <footer>Nome Apelido, Diretor de obra, Empresa de Construção</footer>
+      </blockquote>
+      <blockquote>
+        <p>“Orçamento claro, sem extras a meio. Já os recomendei a outros colegas.”</p>
+        <footer>Nome Apelido, Eletricista subempreiteiro</footer>
+      </blockquote>
+    </div>
+    <div class="center reveal">
+      <a class="btn" data-cta href="#">Quero começar agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. GARANTIA — PERSONALIZAR: ajuste ao que a sua empresa pode realmente cumprir -->
+<section>
+  <div class="wrap">
+    <div class="guarantee reveal">
+      <div>
+        <h2>Se não passar nos ensaios, corrigimos sem custo</h2>
+        <p class="lead" style="margin-top:1rem">O risco fica do nosso lado. Trabalhamos para que a sua obra avance sem sobressaltos.</p>
+      </div>
+      <ul>
+        <li>Orçamento gratuito e sem compromisso</li>
+        <li>Preço fechado antes de começar</li>
+        <li>Correção sem custo se os ensaios falharem por erro nosso</li>
+        <li>Relatório de ensaios entregue no final</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ — PERSONALIZAR: perguntas e respostas -->
+<section>
+  <div class="wrap">
+    <div class="sec-intro reveal"><h2>Perguntas frequentes</h2></div>
+    <div class="faq reveal">
+      <details><summary>Quanto custa uma instalação ITED?</summary><p>Depende do tipo de edifício, do número de frações e das tecnologias envolvidas. Por isso fazemos um orçamento à medida do seu projeto, grátis e sem compromisso.</p></details>
+      <details><summary>Trabalham com empreiteiros e subempreiteiros?</summary><p>Sim. Trabalhamos com empreiteiros, subempreiteiros de eletricidade e proprietários de moradias e apartamentos, adaptando-nos ao calendário da obra.</p></details>
+      <details><summary>Que tecnologias instalam?</summary><p>Fibra ótica, par de cobre e coaxial. Fica com tudo a cargo de uma só equipa.</p></details>
+      <details><summary>Quanto tempo demora a receber o orçamento?</summary><p>Respondemos normalmente em menos de 24 horas úteis. Quanto mais completo o projeto que nos enviar, mais rápido e exato é o preço.</p></details>
+      <details><summary>E se houver um problema depois da instalação?</summary><p>Fale connosco pelo mesmo contacto. Se o problema for da nossa execução, corrigimos sem custo.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA FINAL — PERSONALIZAR: use escassez/urgência que seja VERDADEIRA -->
+<section class="final">
+  <div class="wrap reveal">
+    <span class="urgency">Agenda de visitas técnicas limitada este mês</span>
+    <h2>Garanta o seu lugar antes que a agenda feche</h2>
+    <p class="lead">Envie-nos o seu projeto e receba um orçamento claro, sem compromisso.</p>
+    <a class="btn" data-cta href="#">Quero o meu orçamento grátis</a>
+    <span class="sub-cta">Prefere falar? Contacte-nos pelo mesmo botão.</span>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#topo">Rede<b>ITED</b></a>
+      <!-- PERSONALIZAR: nome da empresa, NIF -->
+      <p>© <span id="ano"></span> RedeITED. Todos os direitos reservados.</p>
+    </div>
+    <address>
+      <!-- PERSONALIZAR: telefone (tel: sem espaços) e email -->
+      <a href="tel:+351900000000">+351 900 000 000</a>
+      <a href="mailto:geral@redeited.pt">geral@redeited.pt</a>
+    </address>
+  </div>
+</footer>
+
+<script>
+/* ===== PERSONALIZAR: LINK DO BOTÃO (único ponto de edição) =====
+   WhatsApp: https://wa.me/351XXXXXXXXX?text=Mensagem%20inicial
+   (351 + número, sem espaços nem +). Pode usar também Calendly ou outro link. */
+const CTA_LINK = "https://wa.me/351900000000?text=Ol%C3%A1%21%20Quero%20pedir%20um%20or%C3%A7amento%20ITED.";
+
+document.querySelectorAll("[data-cta]").forEach(a => {
+  a.href = CTA_LINK;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+/* ===== MAPA DE COBERTURA =====
+   Cada ponto: [nome, x, y] no desenho do mapa. PERSONALIZAR: pode mudar nomes ou pontos. */
+const D = [
+  ["Viana do Castelo",59,51],["Braga",91,65],["Porto",76,105],["Vila Real",142,90],["Bragança",219,40],
+  ["Aveiro",73,156],["Viseu",130,154],["Guarda",179,166],["Coimbra",90,199],["Castelo Branco",162,238],
+  ["Leiria",62,246],["Santarém",70,296],["Portalegre",167,291],["Lisboa",35,348],["Setúbal",55,368],
+  ["Évora",130,363],["Beja",134,418],["Faro",129,518],["Açores",270,435],["Madeira",270,498]
+];
+/* Ligações da rede entre distritos vizinhos */
+const E = ["Viana do Castelo,Braga","Braga,Porto","Braga,Vila Real","Vila Real,Bragança","Porto,Vila Real","Porto,Aveiro",
+  "Aveiro,Viseu","Aveiro,Coimbra","Viseu,Vila Real","Viseu,Guarda","Viseu,Coimbra","Guarda,Castelo Branco","Coimbra,Leiria",
+  "Coimbra,Castelo Branco","Leiria,Santarém","Santarém,Lisboa","Santarém,Portalegre","Castelo Branco,Portalegre",
+  "Castelo Branco,Santarém","Lisboa,Setúbal","Setúbal,Évora","Portalegre,Évora","Évora,Beja","Setúbal,Beja","Beja,Faro"];
+
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => {
+  const el = document.createElementNS(NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  parent.appendChild(el);
+  return el;
+};
+const pos = Object.fromEntries(D.map(d => [d[0], d]));
+const linksG = document.getElementById("links");
+const nodesG = document.getElementById("nodes");
+const tip = document.getElementById("tip");
+const chips = document.getElementById("dchips");
+const nodeEls = {};
+
+E.forEach((pair, i) => {
+  const [a, b] = pair.split(",").map(n => pos[n]);
+  const c = { x1: a[1], y1: a[2], x2: b[1], y2: b[2] };
+  mk("line", { ...c, class: "link" }, linksG);
+  const s = mk("line", { ...c, class: "spark", pathLength: 100 }, linksG);
+  s.style.animationDelay = "-" + (i * 0.45).toFixed(2) + "s";
+  s.style.animationDuration = (2.6 + (i % 4) * 0.5) + "s";
+});
+
+D.forEach((d, i) => {
+  const g = mk("g", { class: "node", tabindex: 0, "aria-label": d[0] }, nodesG);
+  const ring = mk("circle", { class: "ring", cx: d[1], cy: d[2], r: 4 }, g);
+  ring.style.animationDelay = "-" + ((i * 0.37) % 2.8).toFixed(2) + "s";
+  mk("circle", { class: "dot", cx: d[1], cy: d[2], r: 4 }, g);
+  nodeEls[d[0]] = g;
+  g.addEventListener("mouseenter", () => show(d));
+  g.addEventListener("focus", () => show(d));
+  g.addEventListener("click", () => show(d));
+  g.addEventListener("mouseleave", hide);
+  g.addEventListener("blur", hide);
+
+  const li = document.createElement("li");
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.textContent = d[0];
+  btn.addEventListener("mouseenter", () => show(d));
+  btn.addEventListener("focus", () => show(d));
+  btn.addEventListener("click", () => show(d));
+  btn.addEventListener("mouseleave", hide);
+  btn.addEventListener("blur", hide);
+  li.appendChild(btn);
+  chips.appendChild(li);
+});
+
+function show(d) {
+  hide();
+  nodeEls[d[0]].classList.add("on");
+  const right = d[1] > 180;
+  tip.textContent = d[0];
+  tip.setAttribute("x", right ? d[1] - 12 : d[1] + 12);
+  tip.setAttribute("y", d[2] + 4);
+  tip.setAttribute("text-anchor", right ? "end" : "start");
+  tip.classList.add("show");
+}
+function hide() {
+  tip.classList.remove("show");
+  Object.values(nodeEls).forEach(n => n.classList.remove("on"));
+}
+
+/* Animação de entrada ao fazer scroll */
+const els = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  els.forEach(el => io.observe(el));
+} else {
+  els.forEach(el => el.classList.add("in"));
+}
+</script>
+</body>
+</html>
