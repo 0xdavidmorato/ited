@@ -103,6 +103,56 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--neon);color:var(--on-neon);font:800 1.1rem var(--font-head);margin-bottom:1rem}
 .steps p{color:var(--muted);margin-top:.4rem}
 
+/* Roadmap: o orçamento por dentro (inspirado numa rede viva) */
+.roadmap{position:relative;overflow:hidden;background:radial-gradient(800px 360px at 15% 0%,rgba(79,216,255,.08),transparent 70%)}
+.road-phases{display:none;grid-template-columns:2fr 2fr 3fr 2fr 1fr;gap:.6rem;margin-bottom:1.1rem;list-style:none;padding:0}
+.road-phases li{border-top:1px solid var(--line);padding-top:.55rem;font:600 .78rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .3s,border-color .3s}
+.road-phases li.on{color:var(--neon);border-color:var(--neon)}
+.road-track{position:relative;display:none;grid-template-columns:repeat(10,1fr);gap:.4rem;list-style:none;padding:0;margin-bottom:2rem}
+.road-track::before,.road-track::after{content:"";position:absolute;left:calc(5% - 1px);top:22px;height:2px;border-radius:2px}
+.road-track::before{right:5%;background:var(--line)}
+.road-track::after{width:calc(var(--p,0) * 90%);background:var(--neon);box-shadow:0 0 12px var(--neon);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.road-track li{position:relative;z-index:1;display:flex;justify-content:center}
+.road-node{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.6rem;width:100%;text-align:center;border-radius:12px}
+.road-node:focus-visible{outline:3px solid var(--neon);outline-offset:4px}
+.road-dot{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line);font:800 .95rem var(--font-head);color:var(--muted);transition:background .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s}
+.road-dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--neon);opacity:0}
+.road-node.done .road-dot{border-color:var(--neon);color:var(--neon);box-shadow:0 0 14px -4px var(--neon-glow)}
+.road-node[aria-selected="true"] .road-dot{background:var(--neon);border-color:var(--neon);color:var(--on-neon);transform:scale(1.12);box-shadow:0 0 0 6px rgba(79,216,255,.12),0 0 28px var(--neon-glow)}
+.road-node[aria-selected="true"] .road-dot::after{animation:roadRing 2.4s ease-out infinite}
+@keyframes roadRing{from{transform:scale(.9);opacity:.8}to{transform:scale(1.45);opacity:0}}
+.road-node:hover .road-dot{border-color:var(--neon);color:var(--text)}
+.road-label{display:none;font:500 .82rem/1.25 var(--font-body);color:var(--muted);max-width:11ch;transition:color .3s}
+.road-node[aria-selected="true"] .road-label{color:var(--text)}
+.road-panels{display:grid;gap:1.2rem}
+.road-panel{display:grid;gap:1.4rem;border:1px solid var(--line);border-radius:20px;padding:clamp(1.4rem,3.5vw,2.4rem);background:linear-gradient(160deg,rgba(79,216,255,.06),var(--panel) 45%)}
+.road-meta{font:600 .8rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--neon)}
+.road-panel h3{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin:.5rem 0 .9rem}
+.road-panel p{color:var(--muted);max-width:62ch}
+.road-panel p+p{margin-top:.8rem}
+.road-gain{align-self:start;border:1px solid var(--neon);border-radius:14px;padding:1.2rem 1.3rem;box-shadow:0 0 40px -20px var(--neon-glow)}
+.road-gain span{display:block;font:600 .78rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--neon);margin-bottom:.4rem}
+.road-gain strong{font:600 1.1rem/1.4 var(--font-head);color:var(--text)}
+@media(min-width:860px){.road-panel{grid-template-columns:1.6fr 1fr;align-items:start}}
+.road-nav{display:none;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem}
+.road-nav button{white-space:nowrap;font:600 1rem var(--font-body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1.2rem;cursor:pointer;transition:border-color .2s,color .2s}
+.road-nav button:hover:not(:disabled){border-color:var(--neon);color:var(--neon)}
+.road-nav button:disabled{opacity:.35;cursor:default}
+.road-count{color:var(--muted);font-size:.95rem;white-space:nowrap}
+.road-close{margin-top:3rem;display:grid;gap:1.6rem;align-items:center}
+.road-close p{font:600 clamp(1.2rem,2.6vw,1.6rem)/1.35 var(--font-head);max-width:40ch}
+.road-close p b{color:var(--neon);font-weight:600}
+@media(min-width:860px){.road-close{grid-template-columns:1fr auto}}
+/* Com JavaScript: uma etapa de cada vez, navegável como uma rede */
+.roadmap.ready .road-track{display:grid}
+.roadmap.ready .road-nav{display:flex}
+.roadmap.ready .road-panel[hidden]{display:none}
+.roadmap.ready .road-panel{animation:roadIn .45s ease both}
+@keyframes roadIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:860px){.roadmap.ready .road-phases{display:grid}.road-label{display:block}}
+@media(max-width:600px){.road-nav button{padding:.7rem .9rem;font-size:.92rem}.road-track{gap:.15rem}.road-dot{width:30px;height:30px;font-size:.78rem}.road-track::before,.road-track::after{top:15px}}
+@media(prefers-reduced-motion:reduce){.road-node[aria-selected="true"] .road-dot::after{animation:none}.roadmap.ready .road-panel{animation:none}.road-track::after{transition:none}}
+
 /* Prova social */
 .stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:2.5rem}
 .stat strong{display:block;font:800 clamp(2.2rem,5vw,3rem) var(--font-head);color:var(--neon)}
@@ -300,6 +350,152 @@ address a:hover{color:var(--neon)}
   </div>
 </section>
 
+<!-- 4B. ROADMAP: O ORÇAMENTO POR DENTRO — as 10 etapas entre o pedido e a proposta -->
+<section class="roadmap" id="orcamento-por-dentro" data-roadmap>
+  <div class="wrap">
+    <div class="sec-intro reveal">
+      <h2>Por dentro do seu orçamento</h2>
+      <p class="lead">Um orçamento ITED sério não sai de uma tabela. Entre o seu e-mail e a nossa proposta há 10 etapas em que cruzamos o que pediu, o que o projeto descreve, o que os fornecedores realmente cotam e o que a nossa equipa vai executar. É por isso que o preço que recebe é o preço que paga.</p>
+    </div>
+
+    <div class="reveal">
+      <ol class="road-phases" aria-hidden="true">
+        <li data-phase="1">Receber</li>
+        <li data-phase="2">Analisar</li>
+        <li data-phase="3">Compor</li>
+        <li data-phase="4">Valorizar</li>
+        <li data-phase="5">Entregar</li>
+      </ol>
+
+      <ol class="road-track" role="tablist" aria-label="Etapas do orçamento">
+        <li><button class="road-node" type="button" role="tab" id="road-tab-1" aria-controls="road-step-1" aria-selected="true"><span class="road-dot">01</span><span class="road-label">Abrir a obra</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-2" aria-controls="road-step-2" aria-selected="false" tabindex="-1"><span class="road-dot">02</span><span class="road-label">Definir o âmbito</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-3" aria-controls="road-step-3" aria-selected="false" tabindex="-1"><span class="road-dot">03</span><span class="road-label">Ler o projeto</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-4" aria-controls="road-step-4" aria-selected="false" tabindex="-1"><span class="road-dot">04</span><span class="road-label">Pedir preços</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-5" aria-controls="road-step-5" aria-selected="false" tabindex="-1"><span class="road-dot">05</span><span class="road-label">Montar peça a peça</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-6" aria-controls="road-step-6" aria-selected="false" tabindex="-1"><span class="road-dot">06</span><span class="road-label">Conferir cotações</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-7" aria-controls="road-step-7" aria-selected="false" tabindex="-1"><span class="road-dot">07</span><span class="road-label">Fechar materiais</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-8" aria-controls="road-step-8" aria-selected="false" tabindex="-1"><span class="road-dot">08</span><span class="road-label">Calcular o trabalho</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-9" aria-controls="road-step-9" aria-selected="false" tabindex="-1"><span class="road-dot">09</span><span class="road-label">Fechar o preço</span></button></li>
+        <li><button class="road-node" type="button" role="tab" id="road-tab-10" aria-controls="road-step-10" aria-selected="false" tabindex="-1"><span class="road-dot">10</span><span class="road-label">Enviar a proposta</span></button></li>
+      </ol>
+
+      <div class="road-panels">
+        <article class="road-panel" role="tabpanel" id="road-step-1" aria-labelledby="road-tab-1" data-phase="1">
+          <div>
+            <p class="road-meta">Etapa 01 · Receber</p>
+            <h3>Abrimos a sua obra</h3>
+            <p>Tudo começa no seu e-mail. Identificamos quem pede, qual é a obra, o prazo de resposta e o que espera receber. Atribuímos um número de orçamento e guardamos e-mail, anexos, links e ficheiros comprimidos numa pasta própria.</p>
+            <p>Se já orçamentámos esta obra, verificamos de imediato se o que chegou é uma revisão.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Nada se perde e a resposta chega dentro do prazo que pediu.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-2" aria-labelledby="road-tab-2" data-phase="1">
+          <div>
+            <p class="road-meta">Etapa 02 · Receber</p>
+            <h3>Percebemos exatamente o que nos pede</h3>
+            <p>O e-mail pode dizer «cotem as telecomunicações», mas os anexos trazem muitas vezes ITED, redes ativas, eletricidade e segurança. Separamos o que nos cabe fornecer, instalar, ensaiar ou certificar do que fica a cargo de outras especialidades.</p>
+            <p>Confirmamos também o formato: quer a nossa proposta, o seu mapa preenchido ou ambos?</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Um âmbito claro, sem trabalhos esquecidos nem cobrados a mais.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-3" aria-labelledby="road-tab-3" data-phase="2">
+          <div>
+            <p class="road-meta">Etapa 03 · Analisar</p>
+            <h3>Lemos o projeto a fundo</h3>
+            <p>Mapa de quantidades, memória descritiva, caderno de encargos e desenhos. Interpretamos descrições incompletas, localizamos os troços e percebemos o que compõe cada conjunto.</p>
+            <p>Respeitamos a estrutura de edifícios, pisos e capítulos que pediu e evitamos somar revisões ou rubricas repetidas.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Um orçamento que segue o seu projeto, linha a linha.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-4" aria-labelledby="road-tab-4" data-phase="2">
+          <div>
+            <p class="road-meta">Etapa 04 · Analisar</p>
+            <h3>Escolhemos os materiais e pedimos preços</h3>
+            <p>Distinguimos as marcas prescritas, as que admitem equivalente e as que são apenas referência. Cada família de material segue para o fornecedor certo, cruzada com as condições de compra que já negociámos. Quando compensa, comparamos duas soluções.</p>
+            <p>Enquanto esperamos pelas respostas, o levantamento e os serviços continuam a avançar.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Respeito pelo que o projeto prescreve, ao melhor preço possível.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-5" aria-labelledby="road-tab-5" data-phase="3">
+          <div>
+            <p class="road-meta">Etapa 05 · Compor</p>
+            <h3>Montamos o orçamento peça a peça</h3>
+            <p>Organizamos os materiais pela estrutura da obra. Uns são simples, como metros de cabo. Outros, como um «bastidor totalmente equipado», exigem perceber que peças estão incluídas e quais já aparecem medidas noutro sítio.</p>
+            <p>Conectores, chicotes, pigtails e proteções: nada fica esquecido e nada é cobrado duas vezes.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Sem extras inesperados a meio da obra.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-6" aria-labelledby="road-tab-6" data-phase="3">
+          <div>
+            <p class="road-meta">Etapa 06 · Compor</p>
+            <h3>Conferimos o que o fornecedor cotou de verdade</h3>
+            <p>Cruzamos referências, quantidades, unidades e composição com o nosso levantamento. Verificamos se foi tudo cotado, se alguma referência foi trocada, se várias rubricas foram agrupadas numa só ou se falta material.</p>
+            <p>Um bastidor de 42U cotado quando o projeto pede 47U? Detetamos antes de propor, não depois de instalar.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>O que está na proposta é o que o seu projeto pede.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-7" aria-labelledby="road-tab-7" data-phase="3">
+          <div>
+            <p class="road-meta">Etapa 07 · Compor</p>
+            <h3>Fechamos materiais e custos</h3>
+            <p>Usamos a cotação onde ela cobre a necessidade e completamos as lacunas com tabelas e acordos que conhecemos. Confirmamos se cada preço é por metro, unidade ou embalagem, porque isso muda a compra.</p>
+            <p>Escolhemos uma solução coerente por família. Se houver alternativas, mantemo-las separadas para saber exatamente o que muda entre elas.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Opções comparáveis, com as diferenças à vista.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-8" aria-labelledby="road-tab-8" data-phase="4">
+          <div>
+            <p class="road-meta">Etapa 08 · Valorizar</p>
+            <h3>Calculamos o trabalho da equipa</h3>
+            <p>Traduzimos os materiais em operações reais: montagem de bastidores e painéis, terminações RJ45, fusões, certificações e passagem de cabos quando contratada. Estimamos os dias de equipa com base em rendimentos medidos e experiência de obra.</p>
+            <p>Somamos deslocações e estadia quando a obra o exige e confirmamos que a montagem corresponde à solução escolhida.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Mão de obra e prazos realistas, sem serviços em duplicado.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-9" aria-labelledby="road-tab-9" data-phase="4">
+          <div>
+            <p class="road-meta">Etapa 09 · Valorizar</p>
+            <h3>Fechamos o preço e fazemos a última conferência</h3>
+            <p>Verificamos subtotais e comparamos o total com obras da mesma dimensão. Se algo parece fora do normal, voltamos às rubricas de maior peso, às quantidades e aos dias até o valor fazer sentido.</p>
+            <p>Definimos o que está incluído, o que fica excluído, a validade e as condições da proposta.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Um preço coerente e condições claras desde o primeiro dia.</strong></p>
+        </article>
+
+        <article class="road-panel" role="tabpanel" id="road-step-10" aria-labelledby="road-tab-10" data-phase="5">
+          <div>
+            <p class="road-meta">Etapa 10 · Entregar</p>
+            <h3>Enviamos a sua proposta</h3>
+            <p>Preparamos um documento claro, focado no que interessa ao cliente. Conferimos nome, número, âmbito, totais e anexos. Se pediu o seu mapa preenchido, garantimos que bate certo com a proposta.</p>
+            <p>Guardamos a versão enviada: se o projeto mudar, a revisão parte do ponto certo e chega mais depressa.</p>
+          </div>
+          <p class="road-gain"><span>Para si</span><strong>Uma proposta pronta a aprovar e revisões sem recomeçar do zero.</strong></p>
+        </article>
+      </div>
+
+      <div class="road-nav">
+        <button type="button" data-road-prev>← Anterior</button>
+        <span class="road-count" aria-live="polite" data-road-count>Etapa 1 de 10</span>
+        <button type="button" data-road-next>Seguinte →</button>
+      </div>
+    </div>
+
+    <div class="road-close reveal">
+      <p>O trabalho decisivo acontece entre receber o pedido e fechar a composição: <b>conciliar o que pediu, o que o projeto descreve, o que o fornecedor cotou e o que a equipa vai executar.</b></p>
+      <a class="btn" data-cta href="#">Enviar o meu projeto</a>
+    </div>
+  </div>
+</section>
+
 <!-- 5. PROVA SOCIAL — PERSONALIZAR: substitua números e testemunhos por dados REAIS -->
 <section class="alt">
   <div class="wrap">
@@ -480,6 +676,53 @@ function hide() {
   tip.classList.remove("show");
   Object.values(nodeEls).forEach(n => n.classList.remove("on"));
 }
+
+/* ===== ROADMAP DO ORÇAMENTO =====
+   Uma etapa de cada vez: clique num nó, use as setas do teclado ou os botões.
+   Sem JavaScript, todas as etapas ficam visíveis em lista. */
+(() => {
+  const root = document.querySelector("[data-roadmap]");
+  if (!root) return;
+  const tabs = [...root.querySelectorAll(".road-node")];
+  const panels = [...root.querySelectorAll(".road-panel")];
+  const phases = [...root.querySelectorAll(".road-phases li")];
+  const track = root.querySelector(".road-track");
+  const prev = root.querySelector("[data-road-prev]");
+  const next = root.querySelector("[data-road-next]");
+  const count = root.querySelector("[data-road-count]");
+  let current = 0;
+
+  function select(i, focus) {
+    current = Math.max(0, Math.min(tabs.length - 1, i));
+    tabs.forEach((t, k) => {
+      const on = k === current;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      t.classList.toggle("done", k < current);
+    });
+    panels.forEach((p, k) => { p.hidden = k !== current; });
+    const phase = panels[current].dataset.phase;
+    phases.forEach(li => li.classList.toggle("on", li.dataset.phase === phase));
+    track.style.setProperty("--p", (current / (tabs.length - 1)).toFixed(3));
+    prev.disabled = current === 0;
+    next.disabled = current === tabs.length - 1;
+    count.textContent = `Etapa ${current + 1} de ${tabs.length}`;
+    if (focus) tabs[current].focus();
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", e => {
+      const keys = { ArrowRight: current + 1, ArrowDown: current + 1, ArrowLeft: current - 1, ArrowUp: current - 1, Home: 0, End: tabs.length - 1 };
+      if (e.key in keys) { e.preventDefault(); select(keys[e.key], true); }
+    });
+  });
+  prev.addEventListener("click", () => select(current - 1));
+  next.addEventListener("click", () => select(current + 1));
+
+  root.classList.add("ready");
+  select(0);
+})();
 
 /* Animação de entrada ao fazer scroll */
 const els = document.querySelectorAll(".reveal");
