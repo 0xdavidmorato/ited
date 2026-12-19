@@ -142,6 +142,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .road-close{margin-top:3rem;display:grid;gap:1.6rem;align-items:center}
 .road-close p{font:600 clamp(1.2rem,2.6vw,1.6rem)/1.35 var(--font-head);max-width:40ch}
 .road-close p b{color:var(--neon);font-weight:600}
+.road-demo{margin-top:1rem}
+.road-demo a{color:var(--neon);font-weight:600;text-decoration:none}
+.road-demo a:hover{text-decoration:underline}
+.road-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--neon);color:var(--neon)}
 @media(min-width:860px){.road-close{grid-template-columns:1fr auto}}
 /* Com JavaScript: uma etapa de cada vez, navegável como uma rede */
 .roadmap.ready .road-track{display:grid}
@@ -387,6 +393,7 @@ address a:hover{color:var(--neon)}
             <h3>Abrimos a sua obra</h3>
             <p>Tudo começa no seu e-mail. Identificamos quem pede, qual é a obra, o prazo de resposta e o que espera receber. Atribuímos um número de orçamento e guardamos e-mail, anexos, links e ficheiros comprimidos numa pasta própria.</p>
             <p>Se já orçamentámos esta obra, verificamos de imediato se o que chegou é uma revisão.</p>
+            <p class="road-demo"><a href="demo/#etapa-1">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Nada se perde e a resposta chega dentro do prazo que pediu.</strong></p>
         </article>
@@ -397,6 +404,7 @@ address a:hover{color:var(--neon)}
             <h3>Percebemos exatamente o que nos pede</h3>
             <p>O e-mail pode dizer «cotem as telecomunicações», mas os anexos trazem muitas vezes ITED, redes ativas, eletricidade e segurança. Separamos o que nos cabe fornecer, instalar, ensaiar ou certificar do que fica a cargo de outras especialidades.</p>
             <p>Confirmamos também o formato: quer a nossa proposta, o seu mapa preenchido ou ambos?</p>
+            <p class="road-demo"><a href="demo/#etapa-2">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Um âmbito claro, sem trabalhos esquecidos nem cobrados a mais.</strong></p>
         </article>
@@ -407,6 +415,7 @@ address a:hover{color:var(--neon)}
             <h3>Lemos o projeto a fundo</h3>
             <p>Mapa de quantidades, memória descritiva, caderno de encargos e desenhos. Interpretamos descrições incompletas, localizamos os troços e percebemos o que compõe cada conjunto.</p>
             <p>Respeitamos a estrutura de edifícios, pisos e capítulos que pediu e evitamos somar revisões ou rubricas repetidas.</p>
+            <p class="road-demo"><a href="demo/#etapa-3">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Um orçamento que segue o seu projeto, linha a linha.</strong></p>
         </article>
@@ -417,6 +426,7 @@ address a:hover{color:var(--neon)}
             <h3>Escolhemos os materiais e pedimos preços</h3>
             <p>Distinguimos as marcas prescritas, as que admitem equivalente e as que são apenas referência. Cada família de material segue para o fornecedor certo, cruzada com as condições de compra que já negociámos. Quando compensa, comparamos duas soluções.</p>
             <p>Enquanto esperamos pelas respostas, o levantamento e os serviços continuam a avançar.</p>
+            <p class="road-demo"><a href="demo/#etapa-4">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Respeito pelo que o projeto prescreve, ao melhor preço possível.</strong></p>
         </article>
@@ -427,6 +437,7 @@ address a:hover{color:var(--neon)}
             <h3>Montamos o orçamento peça a peça</h3>
             <p>Organizamos os materiais pela estrutura da obra. Uns são simples, como metros de cabo. Outros, como um «bastidor totalmente equipado», exigem perceber que peças estão incluídas e quais já aparecem medidas noutro sítio.</p>
             <p>Conectores, chicotes, pigtails e proteções: nada fica esquecido e nada é cobrado duas vezes.</p>
+            <p class="road-demo"><a href="demo/#etapa-5">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Sem extras inesperados a meio da obra.</strong></p>
         </article>
@@ -437,6 +448,7 @@ address a:hover{color:var(--neon)}
             <h3>Conferimos o que o fornecedor cotou de verdade</h3>
             <p>Cruzamos referências, quantidades, unidades e composição com o nosso levantamento. Verificamos se foi tudo cotado, se alguma referência foi trocada, se várias rubricas foram agrupadas numa só ou se falta material.</p>
             <p>Um bastidor de 42U cotado quando o projeto pede 47U? Detetamos antes de propor, não depois de instalar.</p>
+            <p class="road-demo"><a href="demo/#etapa-6">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>O que está na proposta é o que o seu projeto pede.</strong></p>
         </article>
@@ -447,6 +459,7 @@ address a:hover{color:var(--neon)}
             <h3>Fechamos materiais e custos</h3>
             <p>Usamos a cotação onde ela cobre a necessidade e completamos as lacunas com tabelas e acordos que conhecemos. Confirmamos se cada preço é por metro, unidade ou embalagem, porque isso muda a compra.</p>
             <p>Escolhemos uma solução coerente por família. Se houver alternativas, mantemo-las separadas para saber exatamente o que muda entre elas.</p>
+            <p class="road-demo"><a href="demo/#etapa-7">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Opções comparáveis, com as diferenças à vista.</strong></p>
         </article>
@@ -457,6 +470,7 @@ address a:hover{color:var(--neon)}
             <h3>Calculamos o trabalho da equipa</h3>
             <p>Traduzimos os materiais em operações reais: montagem de bastidores e painéis, terminações RJ45, fusões, certificações e passagem de cabos quando contratada. Estimamos os dias de equipa com base em rendimentos medidos e experiência de obra.</p>
             <p>Somamos deslocações e estadia quando a obra o exige e confirmamos que a montagem corresponde à solução escolhida.</p>
+            <p class="road-demo"><a href="demo/#etapa-8">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Mão de obra e prazos realistas, sem serviços em duplicado.</strong></p>
         </article>
@@ -467,6 +481,7 @@ address a:hover{color:var(--neon)}
             <h3>Fechamos o preço e fazemos a última conferência</h3>
             <p>Verificamos subtotais e comparamos o total com obras da mesma dimensão. Se algo parece fora do normal, voltamos às rubricas de maior peso, às quantidades e aos dias até o valor fazer sentido.</p>
             <p>Definimos o que está incluído, o que fica excluído, a validade e as condições da proposta.</p>
+            <p class="road-demo"><a href="demo/#etapa-9">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Um preço coerente e condições claras desde o primeiro dia.</strong></p>
         </article>
@@ -477,6 +492,7 @@ address a:hover{color:var(--neon)}
             <h3>Enviamos a sua proposta</h3>
             <p>Preparamos um documento claro, focado no que interessa ao cliente. Conferimos nome, número, âmbito, totais e anexos. Se pediu o seu mapa preenchido, garantimos que bate certo com a proposta.</p>
             <p>Guardamos a versão enviada: se o projeto mudar, a revisão parte do ponto certo e chega mais depressa.</p>
+            <p class="road-demo"><a href="demo/#etapa-10">Ver esta etapa na demonstração →</a></p>
           </div>
           <p class="road-gain"><span>Para si</span><strong>Uma proposta pronta a aprovar e revisões sem recomeçar do zero.</strong></p>
         </article>
@@ -491,7 +507,10 @@ address a:hover{color:var(--neon)}
 
     <div class="road-close reveal">
       <p>O trabalho decisivo acontece entre receber o pedido e fechar a composição: <b>conciliar o que pediu, o que o projeto descreve, o que o fornecedor cotou e o que a equipa vai executar.</b></p>
-      <a class="btn" data-cta href="#">Solicitar Orçamento</a>
+      <div class="road-actions">
+        <a class="btn" data-cta href="#">Solicitar Orçamento</a>
+        <a class="btn ghost" href="demo/">Ver uma obra de demonstração</a>
+      </div>
     </div>
   </div>
 </section>

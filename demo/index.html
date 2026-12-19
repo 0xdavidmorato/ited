@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<!--
+  Demonstração do processo de orçamento ITED (dados fictícios)
+  © 2026 David Morato. Todos os direitos reservados.
+  Identificador de autoria: DM-ITED-20261128-K7Q2X
+-->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração: um orçamento ITED passo a passo | RedeITED</title>
+<meta name="description" content="Veja, com uma obra fictícia, como um orçamento ITED é preparado: do e-mail do pedido à proposta final, em 10 etapas.">
+<meta name="theme-color" content="#070B14">
+<meta name="author" content="David Morato">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070B14;--panel:#0D1525;--panel-2:#111C30;--line:#1A2943;--text:#E8F0FF;--muted:#93A6C6;
+  --neon:#4FD8FF;--neon-glow:rgba(79,216,255,.38);--on-neon:#031219;
+  --ok:#5BE39B;--warn:#FFC75F;--bad:#FF7A90;
+  --font-head:"Bricolage Grotesque",system-ui,sans-serif;--font-body:"Figtree",system-ui,sans-serif;--max:1180px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+h1,h2,h3{font-family:var(--font-head);line-height:1.1;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--neon);color:var(--on-neon);font:600 1rem var(--font-body);text-decoration:none;padding:.9rem 1.5rem;border-radius:12px;border:0;cursor:pointer;box-shadow:0 10px 34px -10px var(--neon-glow);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(79,216,255,.14),0 14px 40px -8px var(--neon-glow)}
+.btn.sm{padding:.6rem 1rem;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--neon);color:var(--neon)}
+
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.logo{font:800 1.25rem var(--font-head);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--neon)}
+.hdr-actions{display:flex;align-items:center;gap:1rem}
+.back{color:var(--muted);text-decoration:none;font-size:.92rem}
+.back:hover{color:var(--neon)}
+.btn{white-space:nowrap}
+@media(max-width:600px){.back{display:none}}
+.demo-ribbon{background:repeating-linear-gradient(135deg,rgba(255,199,95,.12) 0 14px,rgba(255,199,95,.04) 14px 28px);border-bottom:1px solid rgba(255,199,95,.3);color:#FFE3A8;font-size:.88rem;text-align:center;padding:.45rem 1rem}
+
+.intro{padding:clamp(2.5rem,6vw,4.5rem) 0 2rem;background:radial-gradient(900px 400px at 80% 0%,rgba(79,216,255,.10),transparent 70%)}
+.intro h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;max-width:20ch}
+.intro .lead{color:var(--muted);font-size:clamp(1.02rem,1.8vw,1.18rem);max-width:62ch;margin-top:1rem}
+.case{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem;list-style:none;padding:0}
+.case li{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:.32rem .85rem;font-size:.9rem;color:var(--muted)}
+.case li b{color:var(--text);font-weight:600}
+
+/* Stepper (mesma linguagem do roadmap da página principal) */
+.stepper{position:sticky;top:64px;z-index:10;background:rgba(7,11,20,.94);backdrop-filter:blur(8px);border-block:1px solid var(--line);padding:1rem 0 .9rem}
+.track{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:.3rem;list-style:none;padding:0}
+.track::before,.track::after{content:"";position:absolute;left:5%;top:19px;height:2px;border-radius:2px}
+.track::before{right:5%;background:var(--line)}
+.track::after{width:calc(var(--p,0) * 90%);background:var(--neon);box-shadow:0 0 12px var(--neon);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.track li{position:relative;z-index:1;display:flex;justify-content:center}
+.node{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%;text-align:center;border-radius:10px}
+.node:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+.dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line);font:800 .85rem var(--font-head);color:var(--muted);transition:all .3s}
+.node.done .dot{border-color:var(--neon);color:var(--neon)}
+.node[aria-selected="true"] .dot{background:var(--neon);border-color:var(--neon);color:var(--on-neon);box-shadow:0 0 0 5px rgba(79,216,255,.12),0 0 24px var(--neon-glow)}
+.node .lbl{display:none;font:500 .76rem/1.2 var(--font-body);color:var(--muted);max-width:11ch}
+.node[aria-selected="true"] .lbl{color:var(--text)}
+@media(min-width:900px){.node .lbl{display:block}}
+@media(max-width:560px){.track{gap:.1rem}.dot{width:28px;height:28px;font-size:.72rem}.track::before,.track::after{top:13px}}
+
+/* Etapas */
+main{padding:2rem 0 4rem}
+.step{display:grid;gap:1.6rem;margin-bottom:3rem}
+@media(min-width:980px){.step{grid-template-columns:.85fr 1.65fr;align-items:start}}
+.explain .meta{font:600 .78rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--neon)}
+.explain h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;margin:.5rem 0 .9rem}
+.explain p{color:var(--muted)}
+.explain p+p{margin-top:.7rem}
+.gain{margin-top:1.3rem;border:1px solid var(--neon);border-radius:14px;padding:1rem 1.1rem;box-shadow:0 0 40px -22px var(--neon-glow)}
+.gain span{display:block;font:600 .74rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--neon);margin-bottom:.3rem}
+.gain strong{font:600 1.02rem/1.4 var(--font-head)}
+
+/* Janela de aplicação simulada */
+.app{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.app-bar{display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;background:var(--panel-2);border-bottom:1px solid var(--line);font:600 .78rem var(--font-body);color:var(--muted);letter-spacing:.04em}
+.app-bar i{width:9px;height:9px;border-radius:50%;background:#2A3A58}
+.app-bar i:first-child{background:#FF7A90}.app-bar i:nth-child(2){background:#FFC75F}.app-bar i:nth-child(3){background:#5BE39B}
+.app-bar span{margin-left:.4rem}
+.app-body{padding:clamp(1rem,2.5vw,1.5rem);display:grid;gap:1rem}
+.status{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;border-radius:99px;padding:.25rem .7rem;font:600 .8rem var(--font-body);border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:rgba(91,227,155,.4);background:rgba(91,227,155,.07)}
+.pill.warn{color:var(--warn);border-color:rgba(255,199,95,.4);background:rgba(255,199,95,.07)}
+.pill.bad{color:var(--bad);border-color:rgba(255,122,144,.4);background:rgba(255,122,144,.07)}
+.pill.info{color:var(--neon);border-color:rgba(79,216,255,.4);background:rgba(79,216,255,.07)}
+.mail{border:1px solid var(--line);border-radius:12px;padding:1rem;background:var(--bg)}
+.mail dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;font-size:.92rem}
+.mail dt{color:var(--muted)}
+.mail p{margin-top:.8rem;color:var(--text);font-size:.95rem}
+.files{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));list-style:none;padding:0}
+.files li{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;font-size:.88rem;background:var(--bg)}
+.files li em{font-style:normal;font:700 .68rem var(--font-body);padding:.15rem .4rem;border-radius:5px;background:var(--panel-2);color:var(--neon)}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl th,.tbl td{padding:.55rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font:600 .74rem var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--panel-2);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tfoot td{font-weight:600;background:var(--panel-2)}
+.tbl .muted{color:var(--muted)}
+.note{border-left:3px solid var(--warn);background:rgba(255,199,95,.06);padding:.7rem .9rem;border-radius:0 10px 10px 0;font-size:.9rem}
+.note.ok{border-color:var(--ok);background:rgba(91,227,155,.06)}
+.note.info{border-color:var(--neon);background:rgba(79,216,255,.06)}
+.note b{font-weight:600}
+.grid2{display:grid;gap:1rem}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--line);border-radius:12px;padding:1rem;background:var(--bg)}
+.card h4{font:600 .95rem var(--font-head);margin-bottom:.5rem}
+.card ul{padding-left:1.1rem;color:var(--muted);font-size:.9rem}
+.bars{display:grid;gap:.6rem}
+.bar{display:grid;grid-template-columns:9rem 1fr 3.2rem;align-items:center;gap:.7rem;font-size:.88rem}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.b-cot{width:82%;background:var(--neon)}.b-tab{width:18%;background:var(--ok)}.b-def{width:9%;background:var(--warn)}
+.kpis{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:var(--bg)}
+.kpi span{display:block;font-size:.8rem;color:var(--muted)}
+.kpi strong{font:800 1.4rem var(--font-head);color:var(--neon)}
+
+/* Proposta (pré-visualização com marca de água) */
+.proposal{position:relative;background:#F7FAFF;color:#0B1B33;border-radius:12px;padding:clamp(1rem,3vw,1.8rem);overflow:hidden}
+.proposal::before{content:"DEMONSTRAÇÃO · DADOS FICTÍCIOS · SEM VALIDADE COMERCIAL";position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(1.1rem,3.2vw,2rem) var(--font-head);color:rgba(11,27,51,.07);transform:rotate(-18deg);white-space:nowrap;pointer-events:none}
+.proposal header{all:unset;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-bottom:2px solid #0E3A6E;padding-bottom:.8rem;margin-bottom:1rem}
+.proposal h3{font:800 1.15rem var(--font-head);color:#0E3A6E}
+.proposal .small{font-size:.8rem;color:#4A5D7A}
+.proposal .tbl{font-size:.84rem}
+.proposal .tbl th{background:#0E3A6E;color:#fff}
+.proposal .tbl td,.proposal .tbl th{border-color:#D5DEEC}
+.proposal .tbl tfoot td{background:#E6EEF9}
+.proposal .total{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding:.8rem 1rem;background:#0E3A6E;color:#fff;border-radius:8px;font:800 1.1rem var(--font-head)}
+.proposal ul{margin-top:.8rem;padding-left:1.1rem;font-size:.82rem;color:#4A5D7A}
+
+.nav{display:none;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.4rem}
+.nav button{white-space:nowrap;font:600 1rem var(--font-body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1.2rem;cursor:pointer}
+.nav button:hover:not(:disabled){border-color:var(--neon);color:var(--neon)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav .count{color:var(--muted);white-space:nowrap}
+@media(max-width:560px){.nav button{padding:.7rem .9rem;font-size:.92rem}}
+
+/* Com JavaScript: uma etapa de cada vez */
+.demo.ready .step[hidden]{display:none}
+.demo.ready .nav{display:flex}
+.demo.ready .step{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.demo:not(.ready) .stepper{display:none}
+
+.end{border:1px solid var(--neon);border-radius:20px;padding:clamp(1.5rem,4vw,2.6rem);text-align:center;box-shadow:0 0 60px -24px var(--neon-glow);margin-top:3rem}
+.end h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800;max-width:22ch;margin:0 auto .8rem}
+.end p{color:var(--muted);max-width:56ch;margin:0 auto 1.6rem}
+.end .actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+footer.site{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.88rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.demo.ready .step{animation:none}.track::after{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="../">Rede<b>ITED</b></a>
+    <div class="hdr-actions">
+      <a class="back" href="../#orcamento-por-dentro">← Voltar ao site</a>
+      <a class="btn sm" data-cta href="#">Solicitar Orçamento</a>
+    </div>
+  </div>
+</header>
+<p class="demo-ribbon" role="note">Demonstração com uma obra, um cliente e valores <strong>totalmente fictícios</strong>. Nenhum dado real de clientes, fornecedores ou preços.</p>
+
+<div class="demo" data-demo>
+  <section class="intro">
+    <div class="wrap">
+      <h1>Veja um orçamento ITED a ser feito, passo a passo.</h1>
+      <p class="lead">Acompanhe uma obra de demonstração desde o e-mail do pedido até à proposta final. Em cada etapa vê o que verificamos, o que detetamos e porque é que o preço que recebe é o preço que paga.</p>
+      <ul class="case">
+        <li>Obra: <b>Edifício Atlântico</b></li>
+        <li><b>24 frações</b> · 6 pisos</li>
+        <li>Cliente: <b>Construções Horizonte</b> (fictício)</li>
+        <li>Fibra · Cobre · Coaxial</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="stepper" aria-label="Etapas da demonstração">
+    <div class="wrap">
+      <ol class="track" role="tablist">
+        <li><button class="node" type="button" role="tab" id="t1" aria-controls="s1" aria-selected="true"><span class="dot">01</span><span class="lbl">Abrir a obra</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1"><span class="dot">02</span><span class="lbl">Definir o âmbito</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1"><span class="dot">03</span><span class="lbl">Ler o projeto</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1"><span class="dot">04</span><span class="lbl">Pedir preços</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t5" aria-controls="s5" aria-selected="false" tabindex="-1"><span class="dot">05</span><span class="lbl">Montar peça a peça</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t6" aria-controls="s6" aria-selected="false" tabindex="-1"><span class="dot">06</span><span class="lbl">Conferir cotações</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t7" aria-controls="s7" aria-selected="false" tabindex="-1"><span class="dot">07</span><span class="lbl">Fechar materiais</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t8" aria-controls="s8" aria-selected="false" tabindex="-1"><span class="dot">08</span><span class="lbl">Calcular o trabalho</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t9" aria-controls="s9" aria-selected="false" tabindex="-1"><span class="dot">09</span><span class="lbl">Fechar o preço</span></button></li>
+        <li><button class="node" type="button" role="tab" id="t10" aria-controls="s10" aria-selected="false" tabindex="-1"><span class="dot">10</span><span class="lbl">Enviar a proposta</span></button></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- 1 -->
+    <section class="step" role="tabpanel" id="s1" aria-labelledby="t1">
+      <div class="explain">
+        <p class="meta">Etapa 01 · Receber</p>
+        <h2>Abrimos a sua obra</h2>
+        <p>O pedido chega por e-mail com seis anexos. Identificamos o cliente, a obra, o prazo de resposta e o que é pedido. A obra recebe um número e todos os ficheiros ficam organizados numa pasta própria.</p>
+        <div class="gain"><span>Para si</span><strong>Nada se perde e sabemos desde o primeiro minuto até quando tem de ter resposta.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Caixa de entrada · Novo pedido</span></div>
+        <div class="app-body">
+          <div class="mail">
+            <dl>
+              <dt>De</dt><dd>Eng.ª Joana Marques · Construções Horizonte</dd>
+              <dt>Assunto</dt><dd>Pedido de orçamento ITED · Edifício Atlântico</dd>
+              <dt>Prazo</dt><dd>Resposta em 5 dias úteis</dd>
+            </dl>
+            <p>«Boa tarde, solicitamos a cotação da parte de telecomunicações do Edifício Atlântico (24 frações). Enviamos o mapa de quantidades e o projeto. Agradecemos proposta e o nosso mapa preenchido.»</p>
+          </div>
+          <ul class="files">
+            <li><em>XLSX</em>Mapa de quantidades</li>
+            <li><em>PDF</em>Memória descritiva</li>
+            <li><em>PDF</em>Caderno de encargos</li>
+            <li><em>PDF</em>Plantas pisos 0 a 5</li>
+            <li><em>PDF</em>Esquema ITED</li>
+            <li><em>PDF</em>Projeto de eletricidade</li>
+          </ul>
+          <div class="status">
+            <span class="pill ok">✓ Orçamento DEMO-001 criado</span>
+            <span class="pill ok">✓ 6 anexos organizados</span>
+            <span class="pill info">Sem revisões anteriores</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" role="tabpanel" id="s2" aria-labelledby="t2">
+      <div class="explain">
+        <p class="meta">Etapa 02 · Receber</p>
+        <h2>Percebemos exatamente o que nos pede</h2>
+        <p>O e-mail diz «telecomunicações», mas os anexos trazem mais do que isso. Separamos o que nos cabe do que é de outras especialidades e confirmamos o formato da resposta.</p>
+        <div class="gain"><span>Para si</span><strong>Um âmbito claro, sem trabalhos esquecidos nem cobrados a mais.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DEMO-001 · Âmbito do pedido</span></div>
+        <div class="app-body">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Encontrado nos anexos</th><th>Decisão</th></tr></thead>
+            <tbody>
+              <tr><td>Infraestrutura ITED: cobre, fibra e coaxial</td><td><span class="pill ok">Incluído</span></td></tr>
+              <tr><td>Ensaios e certificação da rede</td><td><span class="pill ok">Incluído</span></td></tr>
+              <tr><td>Equipamentos ativos (router, switch)</td><td><span class="pill info">Proposta separada</span></td></tr>
+              <tr><td>Instalação elétrica e quadros</td><td><span class="pill">Outra especialidade</span></td></tr>
+              <tr><td>Tubagens e caminhos de cabos</td><td><span class="pill">Fora do âmbito</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="note info"><b>Formato pedido:</b> proposta própria <b>e</b> mapa do cliente preenchido. Os dois vão ser conferidos entre si antes do envio.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" role="tabpanel" id="s3" aria-labelledby="t3">
+      <div class="explain">
+        <p class="meta">Etapa 03 · Analisar</p>
+        <h2>Lemos o projeto a fundo</h2>
+        <p>O mapa de quantidades é lido rubrica a rubrica e cruzado com a memória descritiva e as plantas. Descrições incompletas são esclarecidas pelo projeto, e as rubricas repetidas não são somadas.</p>
+        <div class="gain"><span>Para si</span><strong>Um orçamento que segue a estrutura do seu projeto, linha a linha.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DEMO-001 · Mapa de quantidades</span></div>
+        <div class="app-body">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Rubrica</th><th>Descrição</th><th>Un.</th><th>Qtd.</th><th>Leitura</th></tr></thead>
+            <tbody>
+              <tr><td>1.1</td><td>Cabo UTP Cat6 LSZH</td><td>m</td><td class="n">1 830</td><td><span class="pill ok">OK</span></td></tr>
+              <tr><td>1.2</td><td>Tomada RJ45 Cat6</td><td>un</td><td class="n">96</td><td><span class="pill ok">OK</span></td></tr>
+              <tr><td>2.1</td><td>Cabo de fibra monomodo 4 FO</td><td>m</td><td class="n">420</td><td><span class="pill ok">OK</span></td></tr>
+              <tr><td>3.1</td><td>Cabo coaxial T100</td><td>m</td><td class="n">960</td><td><span class="pill ok">OK</span></td></tr>
+              <tr><td>4.1</td><td>ATI por fração</td><td>un</td><td class="n">24</td><td><span class="pill ok">OK</span></td></tr>
+              <tr><td>4.2</td><td>Bastidor 19" totalmente equipado</td><td>un</td><td class="n">1</td><td><span class="pill warn">Composição pela memória</span></td></tr>
+              <tr><td>1.1 (piso 0)</td><td>Cabo UTP Cat6 LSZH (repetida)</td><td>m</td><td class="n muted">1 830</td><td><span class="pill bad">Repetida, não somada</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="note"><b>Detetado:</b> a rubrica 1.1 aparece duas vezes, no resumo e no capítulo do piso 0. Somá-la duplicaria 1 830 m de cabo.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" role="tabpanel" id="s4" aria-labelledby="t4">
+      <div class="explain">
+        <p class="meta">Etapa 04 · Analisar</p>
+        <h2>Escolhemos os materiais e pedimos preços</h2>
+        <p>Vemos que marcas o projeto prescreve e quais admitem equivalente. Cada família de material segue para o fornecedor certo e, quando compensa, comparamos duas soluções. Enquanto esperamos, o trabalho continua.</p>
+        <div class="gain"><span>Para si</span><strong>Respeito pelo que o projeto prescreve, ao melhor preço possível.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DEMO-001 · Pedidos de preço</span></div>
+        <div class="app-body">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Família</th><th>Projeto</th><th>Pedido a</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>Cobre e tomadas RJ45</td><td>Marca prescrita ou equivalente</td><td>Fornecedor A</td><td><span class="pill ok">Cotação recebida</span></td></tr>
+              <tr><td>Fibra ótica</td><td>Marca prescrita ou equivalente</td><td>Fornecedor A</td><td><span class="pill ok">Cotação recebida</span></td></tr>
+              <tr><td>Bastidor e painéis</td><td>Referência indicativa</td><td>Fornecedor A</td><td><span class="pill ok">Cotação recebida</span></td></tr>
+              <tr><td>Coaxial e repartidores</td><td>Equivalente admitido</td><td>Fornecedor B e tabela própria</td><td><span class="pill info">2 soluções a comparar</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="note ok"><b>Em paralelo:</b> enquanto aguardamos as cotações, o levantamento dos serviços já avança (etapa 8).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="step" role="tabpanel" id="s5" aria-labelledby="t5">
+      <div class="explain">
+        <p class="meta">Etapa 05 · Compor</p>
+        <h2>Montamos o orçamento peça a peça</h2>
+        <p>Um «bastidor totalmente equipado» não é uma peça só. Abrimos a composição, confirmamos o que já está medido noutra rubrica e acrescentamos os acessórios que o mapa esqueceu.</p>
+        <div class="gain"><span>Para si</span><strong>Sem extras inesperados a meio da obra, e sem pagar duas vezes a mesma peça.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DEMO-001 · Composição da rubrica 4.2</span></div>
+        <div class="app-body">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Componente do bastidor</th><th>Qtd.</th><th>Decisão</th></tr></thead>
+            <tbody>
+              <tr><td>Bastidor 19" 47U com porta e laterais</td><td class="n">1</td><td><span class="pill ok">Incluído</span></td></tr>
+              <tr><td>Painel 24 portas Cat6</td><td class="n">4</td><td><span class="pill info">Já medido na rubrica 1.3</span></td></tr>
+              <tr><td>Painel de fibra 24 portas</td><td class="n">1</td><td><span class="pill ok">Incluído</span></td></tr>
+              <tr><td>Régua de alimentação e ventilação</td><td class="n">1</td><td><span class="pill ok">Incluído</span></td></tr>
+              <tr><td>Conectores, chicotes, pigtails e proteções</td><td class="n">1 vg</td><td><span class="pill warn">Acrescentado: faltava no mapa</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="note"><b>Evitado:</b> os 4 painéis Cat6 já estavam medidos noutra rubrica. Contá-los também no bastidor cobraria 4 painéis a mais.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="step" role="tabpanel" id="s6" aria-labelledby="t6">
+      <div class="explain">
+        <p class="meta">Etapa 06 · Compor</p>
+        <h2>Conferimos o que o fornecedor cotou de verdade</h2>
+        <p>A cotação chega, mas nem sempre bate certo com o projeto. Cada linha é cruzada com o levantamento: referência, quantidade, unidade e composição.</p>
+        <div class="gain"><span>Para si</span><strong>O que está na proposta é o que o seu projeto pede, detetado antes de propor e não depois de instalar.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DEMO-001 · Conferência da cotação</span></div>
+        <div class="app-body">
+          <div class="status">
+            <span class="pill ok">9 linhas conferidas</span>
+            <span class="pill warn">2 divergências</span>
+            <span class="pill info">1 equivalente aceite</span>
+          </div>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Artigo</th><th>Projeto</th><th>Cotado</th><th>Resultado</th></tr></thead>
+            <tbody>
+              <tr><td>Bastidor 19"</td><td>47U</td><td>42U</td><td><span class="pill bad">Altura inferior: pedido corrigido</span></td></tr>
+              <tr><td>Cabo de fibra 4 FO</td><td>420 m</td><td>400 m</td><td><span class="pill warn">Faltam 20 m: completado</span></td></tr>
+              <tr><td>Cabo UTP Cat6</td><td>1 830 m</td><td>6 × bobine 305 m</td><td><span class="pill ok">Convertido: 1 830 m</span></td></tr>
+              <tr><td>Painel de fibra</td><td>Marca prescrita</td><td>Equivalente</td><td><span class="pill info">Equivalente admitido</span></td></tr>
+              <tr><td>Tomadas RJ45 e coaxiais</td><td>2 rubricas</td><td>1 linha agrupada</td><td><span class="pill ok">Separadas outra vez</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="step" role="tabpanel" id="s7" aria-labelledby="t7">
+      <div class="explain">
+        <p class="meta">Etapa 07 · Compor</p>
+        <h2>Fechamos materiais e custos</h2>
+        <p>Usamos a cotação onde ela cobre a necessidade e completamos o resto com tabelas e acordos. O que ainda não tem preço fica identificado e fora do total, à vista, em vez de escondido numa estimativa.</p>
+        <div class="gain"><span>Para si</span><strong>Origem clara de cada preço e pendências sinalizadas, nunca disfarçadas.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DEMO-001 · Cobertura dos materiais</span></div>
+        <div class="app-body">
+          <div class="bars">
+            <div class="bar"><span>Cotação</span><i><b class="b-cot"></b></i><span>9 linhas</span></div>
+            <div class="bar"><span>Tabela própria</span><i><b class="b-tab"></b></i><span>2 linhas</span></div>
+            <div class="bar"><span>A definir</span><i><b class="b-def"></b></i><span>1 linha</span></div>
+          </div>
+          <div class="grid2">
+            <div class="card"><h4>Solução escolhida: coaxial</h4><ul><li>Fornecedor B: cumpre o projeto e é a solução coerente com os repartidores.</li><li>A alternativa da tabela própria fica guardada à parte, com as diferenças identificadas.</li></ul></div>
+            <div class="card"><h4>Pendente: caixa de entrada de cabos</h4><ul><li>Sem preço em nenhuma fonte.</li><li>Fica na secção «A definir», fora do total, com pedido de preço enviado.</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="step" role="tabpanel" id="s8" aria-labelledby="t8">
+      <div class="explain">
+        <p class="meta">Etapa 08 · Valorizar</p>
+        <h2>Calculamos o trabalho da equipa</h2>
+        <p>Os materiais passam a operações reais em obra. Cada operação tem um rendimento por dia de equipa, e os dias são arredondados ao meio dia. Somam-se as deslocações que a obra exige.</p>
+        <div class="gain"><span>Para si</span><strong>Mão de obra e prazos realistas, explicados linha a linha.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DEMO-001 · Mão de obra</span></div>
+        <div class="app-body">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Operação</th><th>Quantidade</th><th>Rendimento/dia</th><th>Dias</th></tr></thead>
+            <tbody>
+              <tr><td>Passagem de cabos</td><td class="n">3 210 m</td><td class="n">800 m</td><td class="n">4,5</td></tr>
+              <tr><td>Montagem de ATI</td><td class="n">24</td><td class="n">8</td><td class="n">3,0</td></tr>
+              <tr><td>Montagem de bastidor e painéis</td><td class="n">6</td><td class="n">6</td><td class="n">1,0</td></tr>
+              <tr><td>Conectorização RJ45</td><td class="n">96</td><td class="n">64</td><td class="n">1,5</td></tr>
+              <tr><td>Fusões de fibra</td><td class="n">48</td><td class="n">40</td><td class="n">1,5</td></tr>
+              <tr><td>Certificações UTP</td><td class="n">96</td><td class="n">100</td><td class="n">1,0</td></tr>
+              <tr><td>Certificações de fibra</td><td class="n">24</td><td class="n">40</td><td class="n">1,0</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="3">Total de dias de equipa</td><td class="n">13,5</td></tr></tfoot>
+          </table></div>
+          <div class="note info"><b>Deslocações:</b> 3 deslocações à obra, calculadas à parte. Os rendimentos desta demonstração são ilustrativos.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="step" role="tabpanel" id="s9" aria-labelledby="t9">
+      <div class="explain">
+        <p class="meta">Etapa 09 · Valorizar</p>
+        <h2>Fechamos o preço e fazemos a última conferência</h2>
+        <p>Antes de enviar, o total é comparado com obras da mesma dimensão. Se algo parece fora do normal, voltamos às rubricas de maior peso. Depois fixamos o que está incluído, o que fica de fora e a validade.</p>
+        <div class="gain"><span>Para si</span><strong>Um preço coerente e condições claras desde o primeiro dia.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DEMO-001 · Resumo e conferência final</span></div>
+        <div class="app-body">
+          <div class="kpis">
+            <div class="kpi"><span>Materiais</span><strong>6 085,00 €</strong></div>
+            <div class="kpi"><span>Mão de obra</span><strong>3 510,00 €</strong></div>
+            <div class="kpi"><span>Deslocações</span><strong>120,00 €</strong></div>
+            <div class="kpi"><span>Total sem IVA</span><strong>9 715,00 €</strong></div>
+          </div>
+          <div class="grid2">
+            <div class="card"><h4>Verificações</h4><ul><li>Subtotais e total conferidos.</li><li>404,79 € por fração: dentro do intervalo de obras semelhantes.</li><li>Rubricas de maior peso revistas: ATI e bastidor.</li></ul></div>
+            <div class="card"><h4>Condições</h4><ul><li>Inclui: fornecimento, instalação, ensaios e relatório.</li><li>Exclui: tubagens, ativos e construção civil.</li><li>Validade: 30 dias.</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="step" role="tabpanel" id="s10" aria-labelledby="t10">
+      <div class="explain">
+        <p class="meta">Etapa 10 · Entregar</p>
+        <h2>Enviamos a sua proposta</h2>
+        <p>O documento final é claro e focado no que interessa ao cliente. O mapa do cliente é preenchido e conferido com a proposta. A versão enviada fica guardada: se o projeto mudar, a revisão parte do ponto certo.</p>
+        <div class="gain"><span>Para si</span><strong>Uma proposta pronta a aprovar e revisões sem recomeçar do zero.</strong></div>
+      </div>
+      <div class="app">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Proposta DEMO-001 · Pré-visualização</span></div>
+        <div class="app-body">
+          <article class="proposal" aria-label="Pré-visualização da proposta de demonstração">
+            <header>
+              <div><h3>Proposta DEMO-001</h3><p class="small">Edifício Atlântico · 24 frações · Infraestrutura ITED</p></div>
+              <div class="small">Cliente: Construções Horizonte (fictício)<br>Validade: 30 dias</div>
+            </header>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Descrição</th><th>Qtd.</th><th>Un.</th><th>Total</th></tr></thead>
+              <tbody>
+                <tr><td>Cabo UTP Cat6 LSZH</td><td class="n">1 830</td><td>m</td><td class="n">841,80 €</td></tr>
+                <tr><td>Cabo de fibra monomodo 4 FO</td><td class="n">420</td><td>m</td><td class="n">260,40 €</td></tr>
+                <tr><td>Cabo coaxial T100</td><td class="n">960</td><td>m</td><td class="n">393,60 €</td></tr>
+                <tr><td>Tomada RJ45 Cat6</td><td class="n">96</td><td>un</td><td class="n">297,60 €</td></tr>
+                <tr><td>Tomada coaxial TV/SAT</td><td class="n">48</td><td>un</td><td class="n">201,60 €</td></tr>
+                <tr><td>ATI residencial (PC+CC+FO)</td><td class="n">24</td><td>un</td><td class="n">1 632,00 €</td></tr>
+                <tr><td>Bastidor 19" 47U equipado</td><td class="n">1</td><td>un</td><td class="n">1 480,00 €</td></tr>
+                <tr><td>Painel 24 portas Cat6</td><td class="n">4</td><td>un</td><td class="n">316,00 €</td></tr>
+                <tr><td>Painel de fibra 24 portas com pigtails</td><td class="n">1</td><td>un</td><td class="n">245,00 €</td></tr>
+                <tr><td>Repartidor coaxial</td><td class="n">6</td><td>un</td><td class="n">231,00 €</td></tr>
+                <tr><td>Acessórios: conectores, chicotes e proteções</td><td class="n">1</td><td>vg</td><td class="n">186,00 €</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="3">Subtotal de materiais</td><td class="n">6 085,00 €</td></tr>
+                <tr><td colspan="3">Mão de obra (13,5 dias de equipa)</td><td class="n">3 510,00 €</td></tr>
+                <tr><td colspan="3">Deslocações</td><td class="n">120,00 €</td></tr>
+              </tfoot>
+            </table></div>
+            <p class="total"><span>Total da solução</span><span>9 715,00 €</span></p>
+            <ul>
+              <li>A estes valores acresce IVA à taxa legal em vigor.</li>
+              <li>A definir, fora do total: caixa de entrada de cabos (preço a confirmar).</li>
+              <li>Documento de demonstração. Valores, cliente e obra fictícios.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav">
+      <button type="button" data-prev>← Anterior</button>
+      <span class="count" aria-live="polite" data-count>Etapa 1 de 10</span>
+      <button type="button" data-next>Seguinte →</button>
+    </div>
+
+    <div class="end">
+      <h2>Quer este rigor no orçamento da sua obra?</h2>
+      <p>Envie-nos o mapa de quantidades e o projeto. Recebe uma proposta clara, conferida etapa a etapa, sem compromisso.</p>
+      <div class="actions">
+        <a class="btn" data-cta href="#">Solicitar Orçamento</a>
+        <a class="btn ghost" href="../">Conhecer a RedeITED</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">© <span id="ano">2026</span> RedeITED. Demonstração com dados fictícios, sem validade comercial.</div>
+</footer>
+
+<script>
+/* © 2026 David Morato | DM-ITED-20261128-K7Q2X */
+/* Mesmo link de contacto da página principal (PERSONALIZAR lá e aqui). */
+const CTA_LINK = "https://wa.me/351900000000?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20e%20quero%20pedir%20um%20or%C3%A7amento%20ITED.";
+document.querySelectorAll("[data-cta]").forEach(a => { a.href = CTA_LINK; a.target = "_blank"; a.rel = "noopener"; });
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+(() => {
+  const root = document.querySelector("[data-demo]");
+  const tabs = [...root.querySelectorAll(".node")];
+  const steps = [...root.querySelectorAll(".step")];
+  const track = root.querySelector(".track");
+  const prev = root.querySelector("[data-prev]");
+  const next = root.querySelector("[data-next]");
+  const count = root.querySelector("[data-count]");
+  const stepper = root.querySelector(".stepper");
+  let current = 0;
+
+  function select(i, opts = {}) {
+    current = Math.max(0, Math.min(tabs.length - 1, i));
+    tabs.forEach((t, k) => {
+      t.setAttribute("aria-selected", k === current);
+      t.tabIndex = k === current ? 0 : -1;
+      t.classList.toggle("done", k < current);
+    });
+    steps.forEach((s, k) => { s.hidden = k !== current; });
+    track.style.setProperty("--p", (current / (tabs.length - 1)).toFixed(3));
+    prev.disabled = current === 0;
+    next.disabled = current === tabs.length - 1;
+    count.textContent = `Etapa ${current + 1} de ${tabs.length}`;
+    if (opts.focus) tabs[current].focus();
+    if (opts.scroll) {
+      const y = stepper.getBoundingClientRect().top + window.scrollY - 64;
+      if (window.scrollY > y) window.scrollTo({ top: y });
+    }
+    if (history.replaceState) history.replaceState(null, "", "#etapa-" + (current + 1));
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i, { scroll: true }));
+    t.addEventListener("keydown", e => {
+      const keys = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 };
+      if (e.key in keys) { e.preventDefault(); select(keys[e.key], { focus: true }); }
+    });
+  });
+  prev.addEventListener("click", () => select(current - 1, { scroll: true }));
+  next.addEventListener("click", () => select(current + 1, { scroll: true }));
+
+  root.classList.add("ready");
+  const m = location.hash.match(/^#etapa-(\d+)$/);
+  select(m ? Number(m[1]) - 1 : 0);
+  if (m) requestAnimationFrame(() => window.scrollTo({ top: stepper.getBoundingClientRect().top + window.scrollY - 64 }));
+})();
+</script>
+</body>
+</html>
