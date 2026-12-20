@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>MakeITED</title>
+  <defs>
+    <filter id="g" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="bg" cx="50%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#10213A"/>
+      <stop offset="1" stop-color="#070B14"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#1A2943" stroke-width="2"/>
+  <g filter="url(#g)">
+    <polyline points="14,47 14,17 32,36 50,17 50,47" fill="none" stroke="#4FD8FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#4FD8FF">
+      <circle cx="14" cy="47" r="4.5"/><circle cx="14" cy="17" r="4.5"/><circle cx="32" cy="36" r="5"/>
+      <circle cx="50" cy="17" r="4.5"/><circle cx="50" cy="47" r="4.5"/>
+    </g>
+  </g>
+  <circle cx="32" cy="36" r="2" fill="#070B14"/>
+</svg>
